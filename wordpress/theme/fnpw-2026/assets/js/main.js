@@ -128,4 +128,8 @@ document.documentElement.classList.add('js');
     if(drawerOpen){closeDrawer(true);return}
     closeAll(null);
   });
+
+  /* ---- Project lists: keep the "All projects (N)" filter label in step with the cards on the page ---- */
+  var allBtn=doc.querySelector('.fp[data-f="all"]'),cardN=doc.querySelectorAll('.pg .pc').length;
+  if(allBtn&&cardN)allBtn.textContent=allBtn.textContent.replace(/\(\d+\)/,'('+cardN+')');
 })();

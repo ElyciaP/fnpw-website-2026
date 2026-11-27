@@ -6,9 +6,9 @@
  * they would vanish at the theme switch. The IDs below are the live values read in the
  * admin audit of 10 November 2026 (wordpress/migration/inventory.md):
  *
- *   Google Tag Manager  GTM-K2P27RG       head, plus noscript after <body>
- *   Google Tag Manager  GTM-KLVK6SNV      Reef's container, added 16 Nov 2026 at their request;
- *                                         runs alongside the one above until Reef says to retire it
+ *   Google Tag Manager  GTM-KLVK6SNV      Reef's container, head, plus noscript after <body>.
+ *                                         The old container GTM-K2P27RG was retired on
+ *                                         27 Nov 2026 at Reef's request.
  *   Meta pixel          2023665144313964  head, with its noscript image
  *   Hotjar              1708422           head
  *
@@ -32,10 +32,10 @@ if ( ! defined( 'ABSPATH' ) ) {
  * value switches that tag off.
  */
 if ( ! defined( 'FNPW_CORE_GTM_ID' ) ) {
-	define( 'FNPW_CORE_GTM_ID', 'GTM-K2P27RG' );
+	define( 'FNPW_CORE_GTM_ID', 'GTM-KLVK6SNV' );
 }
 if ( ! defined( 'FNPW_CORE_GTM_ID_2' ) ) {
-	define( 'FNPW_CORE_GTM_ID_2', 'GTM-KLVK6SNV' );
+	define( 'FNPW_CORE_GTM_ID_2', '' );
 }
 if ( ! defined( 'FNPW_CORE_META_PIXEL_ID' ) ) {
 	define( 'FNPW_CORE_META_PIXEL_ID', '2023665144313964' );

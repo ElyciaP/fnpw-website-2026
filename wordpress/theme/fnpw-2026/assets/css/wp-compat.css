@@ -39,3 +39,96 @@ html :where([style*="border-bottom-color"]:not([class*="wp-block-"])),
 html :where([style*="border-bottom-width"]:not([class*="wp-block-"])){border-bottom-style:none}
 html :where([style*="border-left-color"]:not([class*="wp-block-"])),
 html :where([style*="border-left-width"]:not([class*="wp-block-"])){border-left-style:none}
+
+/* ==========================================================================
+   Mobile fixes, 24 Nov 2026 (phone audit).
+   Phones only: every rule sits inside a max-width query, so desktop and tablet
+   are untouched. Selectors start with "body" so they win over the page's own
+   <style> block, which prints after this file.
+   To undo: delete this whole block.
+   ========================================================================== */
+
+@media (max-width: 760px) {
+
+	/* 1. Homepage hero: photo on top, words underneath, so the headline no longer
+	   runs across the bee-eaters. */
+	body .hx-hero { min-height: 0; }
+	body .hx-hero-bg { background: var(--euc-deep); }
+	body .hx-hero-bg img { top: 0; height: 20rem; object-position: 85% 44%; }
+	body .hx-hero-bg::after { background: linear-gradient(180deg, rgba(15, 49, 50, .2) 0, rgba(15, 49, 50, 0) 5rem, rgba(15, 49, 50, 0) 12rem, rgb(15, 49, 50) 20rem); }
+	body .hx-hero .cw { padding-top: 18.5rem; }
+
+	/* 2-4. Pillar page heroes (Growing National Parks, Saving Species, Healing the
+	   Land): same treatment, on the pillar's own colour. */
+	body .pil-hero { padding: 15.5rem 0 3rem; }
+	body .pil-hero::before { inset: 0 0 auto 0; height: 15rem; }
+	body .pil-hero::after { background: linear-gradient(180deg, rgba(var(--chi-rgb), 0) 0, rgba(var(--chi-rgb), 0) 9rem, rgb(var(--chi-rgb)) 15rem); }
+
+	/* 5-6. Fundraising (page 1468) and Corporate Volunteering (page 1653) heroes. */
+	body.page-id-1468 .fb-hero,
+	body.page-id-1653 .fb-hero { display: block; min-height: 0; padding-top: 15rem; }
+	body.page-id-1468 .fb-hero-bg,
+	body.page-id-1653 .fb-hero-bg { inset: 0 0 auto 0; height: 15rem; }
+	body.page-id-1468 .fb-hero-bg::after,
+	body.page-id-1653 .fb-hero-bg::after { background: linear-gradient(180deg, rgba(15, 49, 50, 0) 0, rgba(15, 49, 50, 0) 9rem, rgb(15, 49, 50) 15rem); }
+	body.page-id-1468 .fb-hero-content,
+	body.page-id-1653 .fb-hero-content { padding-top: .75rem; padding-bottom: 3rem; }
+	body.page-id-1653 .fb-hero-bg img { object-position: center 85%; }
+
+	/* 6. Reports (page 1380) and Stories (blog index) heroes. */
+	body.page-id-1380 .nh,
+	body.blog .nh { padding: 15.5rem 0 3rem; }
+	body.page-id-1380 .nh::before,
+	body.blog .nh::before { inset: 0 0 auto 0; height: 15rem; }
+	body.page-id-1380 .nh::after,
+	body.blog .nh::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(15, 49, 50, 0) 0, rgba(15, 49, 50, 0) 9rem, rgb(15, 49, 50) 15rem); }
+
+	/* 7. Homepage pillar tiles: photo credit sits under the thumbnail, not over it. */
+	body .hx-pil-im { overflow: visible; }
+	body .hx-pil-im img { display: block; }
+	body .hx-pil-im .img-cr { top: calc(100% + 6px); bottom: auto; left: 0; right: 0; color: var(--stone); text-shadow: none; font-size: .62rem; }
+
+	/* 10. Our Impact tree chart: fits the screen, so the 9 million goal shows. */
+	body .ip-bush { min-width: 0; }
+	body .ip-bush-art { padding: 2.3rem 0 2.1rem; }
+	body .ip-btag { font-size: .68rem; padding: 4px 7px; }
+	body .ip-btag-now { top: auto !important; bottom: 0; left: 0 !important; transform: none; }
+	body .ip-baxis span { font-size: .78rem; }
+
+	/* 11. Homepage "This year": one stat per row, so nothing is left hanging. */
+	body .hx-imp-g { grid-template-columns: 1fr; }
+
+	/* 12. About (page 30): breathing room under the pillar card headings, the three
+	   proof stats as tidy rows, and the timeline text all on one side of the line. */
+	body.page-id-30 .ap h3 { margin-bottom: .5rem; }
+	body.page-id-30 .ab-proof { display: grid; grid-template-columns: 1fr; gap: .7rem; }
+	body.page-id-30 .ab-proof > div { display: grid; grid-template-columns: 9.6rem 1fr; align-items: baseline; }
+	body.page-id-30 .ab-proof span { margin-top: 0; max-width: none; }
+	body.page-id-30 .ht-i { height: 310px; }
+	body.page-id-30 .ht-i::before,
+	body.page-id-30 .ht-i .ht-dot { top: 9px; }
+	body.page-id-30 .ht-i .ht-stem { top: 9px; bottom: auto; margin: 10px 0 0; }
+	body.page-id-30 .ht-i .ht-bd { top: 54px; bottom: auto; }
+}
+
+@media (max-width: 600px) {
+
+	/* 8. Contact form: the HubSpot form gets the full width of the card. */
+	body .cform-card { padding: 1.75rem 0 1rem; }
+	body .cform-card > * { margin-left: 2.5rem; margin-right: 1.25rem; }
+	body .cform-card > .hs-form-frame { margin-left: 0; margin-right: 0; }
+
+	/* 13. Project cards (Projects and the three pillar pages): two across. */
+	body .pg { grid-template-columns: repeat(2, 1fr); gap: .75rem; }
+	body .pg .pc-im { aspect-ratio: 1 / 1; }
+	body .pg .pc-bd { padding: .8rem; }
+	body .pg .pc-bd h3 { font-size: .92rem; margin: 0; }
+	body .pg .pc-pb { top: .5rem; left: .5rem; font-size: .54rem; letter-spacing: .08em; padding: .35em .6em; }
+	body .pg .pc-lo { left: .5rem; bottom: .5rem; font-size: .7rem; }
+}
+
+@media (max-width: 520px) {
+
+	/* 13. About (page 30): team and board cards two across. */
+	body.page-id-30 .tm-g { grid-template-columns: repeat(2, 1fr); gap: var(--sp-2); }
+}

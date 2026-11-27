@@ -104,7 +104,11 @@ function fnpw_core_popup_render() {
 function closedRecently(){try{var t=parseInt(localStorage.getItem(KEY)||'0',10);return t&&(Date.now()-t)<WEEK;}catch(e){return false;}}
 function remember(){try{localStorage.setItem(KEY,String(Date.now()));}catch(e){}}
 if(closedRecently())return;
-setTimeout(function(){el.hidden=false;requestAnimationFrame(function(){requestAnimationFrame(function(){el.classList.add('is-in');});});},5000);
+function show(){el.hidden=false;requestAnimationFrame(function(){requestAnimationFrame(function(){el.classList.add('is-in');});});}
+/* Phones: wait until the visitor has scrolled past the first screen, so the card never covers the page's opening buttons. */
+var t0=Date.now(),small=window.matchMedia&&window.matchMedia('(max-width:600px)').matches;
+if(!small){setTimeout(show,5000);}
+else{var onScroll=function(){if(window.scrollY>window.innerHeight*0.9&&Date.now()-t0>5000){window.removeEventListener('scroll',onScroll);show();}};window.addEventListener('scroll',onScroll,{passive:true});}
 el.querySelector('.fnpw-pop-x').addEventListener('click',function(){remember();el.classList.remove('is-in');setTimeout(function(){el.hidden=true;},460);});
 el.querySelector('.fnpw-pop-btn').addEventListener('click',remember);
 })();
@@ -150,7 +154,7 @@ function fnpw_core_popup_screen() {
 	?>
 	<div class="wrap">
 		<h1>Site pop-up</h1>
-		<p>A small card that slides into the bottom corner of every page five seconds after it loads. A visitor who closes it does not see it again for seven days, or until you change the heading or the link.</p>
+		<p>A small card that slides into the bottom corner of every page five seconds after it loads (on phones, once the visitor has scrolled past the first screen). A visitor who closes it does not see it again for seven days, or until you change the heading or the link.</p>
 		<form method="post" action="options.php">
 			<?php settings_fields( 'fnpw_core_popup' ); ?>
 			<table class="form-table" role="presentation">
