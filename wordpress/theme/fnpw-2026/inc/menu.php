@@ -48,6 +48,7 @@ function fnpw_default_menu() {
 				array( 'label' => 'Ways to Partner', 'key' => 'partner-invest' ),
 				array( 'label' => 'Government Partnerships', 'key' => 'government-partnerships' ),
 				array( 'label' => 'Corporate Partnerships', 'key' => 'partner' ),
+				array( 'label' => 'Philanthropy', 'key' => 'philanthropy' ),
 			),
 		),
 		array(

@@ -366,6 +366,7 @@ live_url,live_type,live_lastmod,static_file,wp_url,wp_post_type,wp_template,acti
 ,,,404.html,,,404,template,,,"Theme template, not a page"
 ,,,bequests-professional-advisers.html,/bequest/professional-advisers/,page,page,new,,D5,
 ,,,government-partnerships.html,/government-partnerships/,page,page,new,,D5,
+,,,philanthropy.html,/philanthropy/,page,page,new,,D5,
 ,,,growing-national-parks.html,/growing-national-parks/,page,page,new,,D5,
 ,,,healing-the-land.html,/healing-the-land/,page,page,new,,D5,
 ,,,in-the-news.html,/in-the-news/,page,page,new,,D5,

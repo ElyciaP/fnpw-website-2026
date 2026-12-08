@@ -59,7 +59,7 @@ function fnpw_active_nav_key() {
 		$home  = trailingslashit( (string) wp_parse_url( home_url( '/' ), PHP_URL_PATH ) );
 		$path  = '/' . ltrim( substr( $path, strlen( $home ) ), '/' );
 		$file  = array_search( $path, fnpw_url_map(), true );
-		$nav   = array( 'about', 'projects', 'contact', 'partner', 'partner-invest', 'government-partnerships', 'volunteer', 'bequests', 'donate-land', 'our-impact', 'reports', 'articles' );
+		$nav   = array( 'about', 'projects', 'contact', 'partner', 'partner-invest', 'government-partnerships', 'philanthropy', 'volunteer', 'bequests', 'donate-land', 'our-impact', 'reports', 'articles' );
 		$alias = array(
 			'growing-national-parks'         => 'projects',
 			'saving-species'                 => 'projects',

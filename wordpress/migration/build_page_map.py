@@ -78,7 +78,7 @@ PAGES = {
 # Static pages with no live counterpart -> proposed WordPress URL (D5)
 NEW_PAGES = {
     'growing-national-parks.html': '/growing-national-parks/', 'saving-species.html': '/saving-species/',
-    'healing-the-land.html': '/healing-the-land/', 'government-partnerships.html': '/government-partnerships/',
+    'healing-the-land.html': '/healing-the-land/', 'government-partnerships.html': '/government-partnerships/', 'philanthropy.html': '/philanthropy/',
     'partner-invest.html': '/partner-with-us/', 'our-impact.html': '/our-impact/', 'in-the-news.html': '/in-the-news/',
     'bequests-professional-advisers.html': '/bequest/professional-advisers/',
 }

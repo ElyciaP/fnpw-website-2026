@@ -36,6 +36,7 @@ return array(
 	'partner' => '/corporate-partnerships/',
 	'partner-invest' => '/partner-with-us/',
 	'paws-magazine' => '/paws-magazine/',
+	'philanthropy' => '/philanthropy/',
 	'privacy-policy' => '/privacy-policy/',
 	'projects' => '/projects/',
 	'reconciliation-action-plan' => '/reconciliation-action-plan/',
